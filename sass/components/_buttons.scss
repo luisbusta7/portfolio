@@ -1,0 +1,25 @@
+@use '../abstracts/abstracts' as *;
+
+// Enlace/botón con subrayado verde: "Contact me", "View project"...
+.link {
+  display: inline-block;
+  padding-bottom: 8px;
+  font-family: $primary-font;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: $white;
+  border-bottom: 2px solid $primary;
+  transition: color $transition;
+
+  &:hover,
+  &:focus-visible {
+    color: $primary;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $primary;
+    outline-offset: 4px;
+  }
+}

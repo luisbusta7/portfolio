@@ -1,0 +1,146 @@
+@use '../abstracts/abstracts' as *;
+
+.hero {
+  position: relative;
+
+  // Anillos decorativos. En móvil entran en la foto (por encima de ella) y se van
+  // difuminando hasta desaparecer justo al llegar a la cabeza
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    top: 60px; left: -185px;
+    width: 490px;
+    height: 290px;
+    background: url('../img/rings.svg') no-repeat center / contain;
+    pointer-events: none;
+    // Opaco hasta el borde de la foto (~47%) y transparente al llegar a la cabeza (~62%)
+    -webkit-mask-image: linear-gradient(to right, #000 50%, transparent 76%);
+    mask-image: linear-gradient(to right, #000 50%, transparent 77%);
+
+    @include mq($bp-tablet) {
+      z-index: auto; top: 90px; left: -120px;
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+  }
+
+  // Círculo del móvil: a la derecha, a la altura del pie de la foto; el borde
+  // de la pantalla recorta la mitad derecha. Desde tablet lo lleva la foto (&__media::after)
+  &::after {
+    content: "";
+    position: absolute;
+    top: 340px; right: -70px;
+    width: 150px;
+    height: 150px;
+    background: url('../img/oval-hero.svg') no-repeat center / contain;
+    pointer-events: none;
+
+    @include mq($bp-tablet) { display: none; }
+  }
+  padding-block: 32px 64px;
+
+  // La foto llega hasta el borde superior de la página
+  @include mq($bp-tablet) { padding-block: 0 64px; }
+  @include mq($bp-desktop) { padding-block: 0 100px; }
+
+  &__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    text-align: center;
+
+    // Desde tablet: foto a la derecha y texto a la izquierda
+    @include mq($bp-tablet) {
+      flex-direction: row-reverse;
+      justify-content: space-between;
+      text-align: left;
+    }
+  }
+
+  &__media {
+    position: relative;
+    width: 100%;
+    max-width: 280px;
+
+    // Tablet: el titular se queda a la izquierda y la foto ocupa el resto del ancho
+    // (ancho del contenedor - caja del titular visible), así el solape con el titular es constante
+    @include mq($bp-tablet) {
+      flex: none;
+      max-width: none;
+      width: calc(100% - 388px);
+      margin-right: -1 * $container-padding-tablet; // la foto llega al borde de la pantalla
+    }
+    @include mq($bp-desktop) { width: 100%; max-width: 445px; margin-right: 0; }
+
+    // Círculo decorativo de tablet y desktop: a la derecha en tablet (el borde de la pantalla
+    // recorta la mitad) y a la izquierda en desktop
+    &::after {
+      content: "";
+      position: absolute;
+      bottom: 30px;
+      right: -40px;
+      width: 80px;
+      height: 80px;
+      background: url('../img/oval-hero.svg') no-repeat center / contain;
+      pointer-events: none;
+      display: none;
+
+      @include mq($bp-tablet) { display: block; }
+      @include mq($bp-desktop) {
+        bottom: 74px;
+        right: auto;
+        left: -64px;
+        width: 129px;
+        height: 129px;
+      }
+    }
+  }
+
+  &__photo {
+    width: 100%;
+    background-color: $grey;
+  }
+
+  // Salto de línea solo en tablet: "Nice to / meet you! I’m / Adam Keyes."
+  &__br {
+    display: none;
+
+    @include mq($bp-tablet) { display: inline; }
+    @include mq($bp-desktop) { display: none; }
+  }
+
+  &__content {
+    // El titular se solapa un poco con la foto, como en el diseño
+    @include mq($bp-tablet) {
+      position: relative;
+      z-index: 1;
+      flex: none;
+      width: 460px;
+      margin-right: -72px;
+      padding-block: 96px 24px;
+    }
+    @include mq($bp-desktop) {
+      width: 760px;
+      margin-right: -135px;
+      padding-block: 0;
+    }
+  }
+
+  // Nombre con subrayado verde
+  &__name {
+    text-decoration: underline;
+    text-decoration-color: $primary;
+    text-decoration-thickness: 4px;
+    text-underline-offset: 6px;
+  }
+
+  &__text {
+    max-width: 380px;
+    margin: 24px auto 32px;
+    font-size: 16px;
+
+    @include mq($bp-tablet) { margin-inline: 0; }
+  }
+}

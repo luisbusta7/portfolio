@@ -1,0 +1,63 @@
+@use '../abstracts/abstracts' as *;
+
+.form {
+  display: grid;
+  gap: 24px;
+
+  &__field { position: relative; }
+
+  // Etiqueta oculta visualmente (el placeholder hace de guía)
+  &__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  &__input {
+    width: 100%;
+    padding: 16px 8px;
+    font: inherit;
+    font-size: 14px;
+    text-transform: uppercase;
+    color: $white;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid $light;
+    border-radius: 0;
+    resize: none;
+    transition: border-color $transition;
+
+    &::placeholder { color: $light; opacity: 0.6; }
+
+    &:focus {
+      outline: none;
+      border-bottom-color: $primary;
+    }
+
+    // Estado de error solo con CSS: el campo se marca tras interactuar con él
+    &:user-invalid { border-bottom-color: $error; }
+  }
+
+  &__error {
+    min-height: 18px;
+    margin: 4px 0 0;
+    font-size: 12px;
+    line-height: 18px;
+    text-align: right;
+    color: $error;
+    visibility: hidden;
+  }
+
+  &__input:user-invalid ~ &__error { visibility: visible; }
+
+  &__submit {
+    justify-self: end;
+    margin-top: 8px;
+    background: none;
+    border-top: none;
+    border-inline: none;
+    cursor: pointer;
+  }
+}

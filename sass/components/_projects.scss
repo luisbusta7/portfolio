@@ -1,0 +1,85 @@
+@use '../abstracts/abstracts' as *;
+
+.projects {
+  padding-block: 64px;
+
+  &__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 40px;
+  }
+
+  &__list {
+    display: grid;
+    gap: 40px;
+
+    @include mq($bp-tablet) {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 48px 30px;
+    }
+  }
+}
+
+.project {
+  &__media {
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+
+  &__img {
+    width: 100%;
+    height: auto;
+    transition: opacity $transition;
+  }
+
+  &__title {
+    margin-bottom: 8px;
+    font-size: 18px;
+    line-height: 24px;
+    text-transform: uppercase;
+    letter-spacing: 0;
+  }
+
+  &__tags {
+    display: flex;
+    gap: 16px;
+    font-size: 14px;
+    color: $light;
+  }
+
+  // Móvil/tablet: enlaces visibles bajo los tags
+  &__links {
+    display: flex;
+    gap: 24px;
+    margin-top: 16px;
+
+    // Desktop: enlaces sobre la imagen (misma proporción), aparecen al pasar el ratón
+    @include mq($bp-desktop) {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      aspect-ratio: 1080 / 800;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 0;
+      border: 1px solid $light;
+      background-color: rgba(21, 21, 21, 0.85);
+      opacity: 0;
+      transition: opacity $transition;
+    }
+  }
+
+  @include mq($bp-desktop) {
+    position: relative;
+
+    &__media:hover ~ .project__links,
+    &__links:hover,
+    &__links:focus-within {
+      opacity: 1;
+    }
+  }
+}

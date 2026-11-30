@@ -1,0 +1,43 @@
+// BREAKPOINTS 
+$bp-tablet: 768px;
+$bp-tablet-horizontal: 1024px;
+$bp-desktop: 1200px;
+$bp-desktop-xl: 1440px;
+
+// FONTS 
+$primary-font: "Space Grotesk", sans-serif;
+$font-body: "Space Grotesk", sans-serif;
+
+// LAYOUT
+$max-width-container: 1110px; // ancho del contenido en el diseño desktop
+$max-width-frame: 1440px;
+$container-padding-mobile: 16px;
+$container-padding-tablet: 40px;
+
+// COLORS
+// Paleta: única fuente de verdad. Se vuelca como CSS custom properties en :root
+// (ver themes/_default.scss) y los alias de abajo apuntan a esas propiedades.
+$palette: (
+  "primary": #4EE1A0,
+  "black": #151515,
+  "grey": #242424,
+  "light": #D9D9D9,
+  "white": #FFFFFF,
+  "error": #FF6F5B,
+);
+
+$primary: var(--color-primary);
+$black: var(--color-black);
+$grey: var(--color-grey);
+$light: var(--color-light);
+$error: var(--color-error);
+$white: var(--color-white);
+
+// BORDER RADIUS
+$radius-small: 12px;
+$radius-medium: 32px;
+$radius-large: 70px;
+
+// TRANSITIONS
+$transition-value: 0.3s ease;
+$transition: var(--transition);

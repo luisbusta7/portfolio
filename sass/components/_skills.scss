@@ -1,0 +1,77 @@
+@use '../abstracts/abstracts' as *;
+
+.skills {
+  position: relative;
+
+  // Anillos decorativos pegados al borde derecho, a la altura de la última fila.
+  // El SVG tiene la punta redondeada a la derecha, así que se voltea para que
+  // la punta quede a la izquierda y el resto salga por el borde de la pantalla.
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: -64px; // centrados en la línea divisoria inferior (que cae justo en el borde de la sección)
+    right: -117px; // se ve la punta + ~208px de anillos
+    width: 325px;
+    height: 129px;
+    background: url('../img/rings.svg') no-repeat center / contain;
+    transform: scaleX(-1);
+    pointer-events: none;
+
+    @include mq($bp-tablet) { bottom: 10px; right: -104px; } // ~220px visibles
+    @include mq($bp-desktop) { right: -33px; } // ~290px visibles, como en el diseño
+  }
+  overflow-y: visible; // en móvil los anillos sobresalen por debajo; solo se recorta en horizontal
+  overflow-x: clip;
+  padding-block: 40px 0;
+
+  @include mq($bp-tablet) { padding-block: 40px; }
+
+  // Líneas divisorias: van en la lista (dentro del padding del .container), así
+  // llegan justo a los márgenes izquierdo y derecho del contenido
+  &__list {
+    border-top: 1px solid $light;
+    padding-top: 40px;
+
+    // Línea inferior solo en móvil; los anillos la atraviesan
+    padding-bottom: 40px;
+    border-bottom: 1px solid $light;
+
+    display: grid;
+    gap: 32px;
+    text-align: center;
+
+    @include mq($bp-tablet) {
+      padding-bottom: 0;
+      border-bottom: none;
+      grid-template-columns: repeat(2, 1fr);
+      text-align: left;
+    }
+
+    @include mq($bp-desktop) {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 48px 32px;
+    }
+  }
+
+  // Título de sección solo para lectores de pantalla (mantiene el orden h1 > h2 > h3)
+  &__title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  &__name {
+    font-size: 32px;
+    line-height: 40px;
+
+    @include mq($bp-desktop) { font-size: 40px; }
+  }
+
+  &__years {
+    margin: 8px 0 0;
+    font-size: 14px;
+    color: $light;
+  }
+}

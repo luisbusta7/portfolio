@@ -1,0 +1,54 @@
+@use '../abstracts/abstracts' as *;
+
+.logo {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: $white;
+}
+
+// Iconos sociales: el SVG se usa como máscara para poder cambiar su color con CSS
+.social {
+  display: flex;
+  gap: 24px;
+
+  &__link {
+    display: block;
+    width: 24px;
+    height: 24px;
+    background-color: $white;
+    mask: center / contain no-repeat;
+    transition: background-color $transition;
+
+    &:hover,
+    &:focus-visible { background-color: $primary; }
+
+    &--github { mask-image: url('../img/github.svg'); }
+    &--frontendmentor { mask-image: url('../img/frontendmentor.svg'); }
+    &--linkedin { mask-image: url('../img/linkedin.svg'); }
+    &--twitter { mask-image: url('../img/twitter.svg'); }
+  }
+}
+
+.header {
+  padding-block: 24px;
+
+  // Desde tablet la cabecera va encima del hero, sobre la foto
+  @include mq($bp-tablet) {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 1;
+  }
+
+  &__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+
+    @include mq($bp-tablet) {
+      flex-direction: row;
+      justify-content: space-between;
+    }
+  }
+}

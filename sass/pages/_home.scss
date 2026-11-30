@@ -1,0 +1,41 @@
+@use '../abstracts/abstracts' as *;
+
+// Sección de contacto de index.html
+.contact {
+  position: relative;
+  overflow: hidden;
+
+  // Anillos decorativos (solo tablet en adelante)
+  &::before {
+    content: "";
+    position: absolute;
+    bottom: 30px; left: -120px;
+    width: 325px;
+    height: 129px;
+    background: url('../img/rings.svg') no-repeat center / contain;
+    pointer-events: none;
+  }
+  padding-block: 64px 0;
+  background-color: $grey;
+
+  &__inner {
+    display: grid;
+    gap: 40px;
+    text-align: center;
+
+    @include mq($bp-desktop) {
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+      text-align: left;
+    }
+  }
+
+  &__intro h2 { margin-bottom: 24px; }
+
+  &__intro p { max-width: 380px; margin-inline: auto; font-size: 16px; }
+
+  @include mq($bp-desktop) {
+    &__intro p { margin-inline: 0; }
+  }
+}
